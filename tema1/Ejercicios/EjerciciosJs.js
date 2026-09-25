@@ -114,7 +114,7 @@ function products(objects) {
 console.log(products(objects))
 */
 //Ejercicio 9
-
+/*
 let object1={
     name: "Zumo naranja",
     price: 1.50,
@@ -141,3 +141,108 @@ function newArray(objects, maxPrice) {
 }
 
 console.log(newArray(objects, 20.50));
+*/
+
+//Ejercicio 10
+/*
+let object1={
+    name: "Zumo naranja",
+    price: 1.50,
+    stock: 22
+};
+
+let object2={
+    name: "Cascos sony",
+    price: 33.50,
+    stock: 10
+};
+
+const objects =[object1,object2];
+function sumaInventario(objects){
+    let result=0;
+
+    objects.forEach(object => {
+        result+=object.price*object.stock;
+        
+    });
+
+    return "Valor total de todo el inventario: " + result + "€.";
+}
+console.log(sumaInventario(objects));
+*/
+
+//Ejercicio 11
+/*
+function pares(array){
+    return array.filter((number)=>  number%2===0);
+}
+let array= [1,2,3,4,5,6];
+console.log(pares(array));
+*/
+//Ejercicio 12
+/*
+function arrayDuplicado(array){
+    return array.map((number) =>number*2);
+}
+let array=[1,2,3];
+
+console.log(arrayDuplicado(array));
+*/
+//Ejercicio 13
+/*
+function imprimirArrayForEach(array){
+    array.forEach (fruta => 
+        console.log(fruta));
+}
+
+imprimirArrayForEach(["Manzana","Platano","Cereza"])
+*/
+//Ejercicio 14
+/*
+function arrayPositivo(array){
+    return array.every(number => number>0);
+}
+let array=[1,2,3,4];
+let array2=[1,-2,3,4];
+console.log(arrayPositivo(array));
+console.log(arrayPositivo(array2));
+*/
+//Ejercicio 15
+/*
+function comprobarUno(array){
+    return array.some(number => number %2==0);
+}
+
+let array=[1,3,5,7];
+let array2=[1,3,4,7];
+
+console.log(comprobarUno(array));
+console.log(comprobarUno(array2));
+*/
+//Ejercicio 16
+/*
+function sumaArray(array){
+    return array.reduce((cont, number) => cont+number,0);
+}
+let array= [1,2,3,4,5];
+console.log(sumaArray(array));
+*/
+//Ejercicio 17
+/*
+let object1={
+    name: "Zumo naranja",
+    price: 1.50,
+    stock: 22
+};
+
+let object2={
+    name: "Cascos sony",
+    price: 33.50,
+    stock: 10
+};
+
+const objects =[object1,object2];
+function precioMinimo(array){
+    array.filter()
+}
+    */
