@@ -242,7 +242,36 @@ let object2={
 };
 
 const objects =[object1,object2];
-function precioMinimo(array){
-    array.filter()
+function precioMinimo(array, minimPrice){
+    return array.filter(object => object.price >= minimPrice).map(object => object.name.toUpperCase());
 }
-    */
+
+console.log(precioMinimo(objects, 1.50));
+*/
+//Ejercicio 18
+/*
+let object1={
+    name: "Zumo naranja",
+    price: 1.50,
+    stock: 22
+};
+
+let object2={
+    name: "Cascos sony",
+    price: 33.50,
+    stock: 10
+};
+
+const objects =[object1,object2];
+
+function calculoStock(array){
+    const arrayStock = array.filter(object => object.stock > 0);
+    if(arrayStock.lenght===0){
+        return 0;
+    }
+    const sumaPrecio= arrayStock.reduce((contador, product)=> contador + product.price, 0);
+    return sumaPrecio/arrayStock.length;
+}
+
+console.log(calculoStock(objects));
+*/

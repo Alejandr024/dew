@@ -1,15 +1,19 @@
-<!DOCTYPE HMTL>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Hola mundo</title>
+        <script src="holaMundo.js" defer></script> <!--Lo que hace defer es ejecutar todo el javaScript despues de cargar todo el body del html-->
     </head>
 
     <body>
         <h1>Primer Hola mundo en Javascript</h1>
-        <script src="holaMundo.js"></script>
+        <script>
+            console.log("Hola mundo");
+            let title = "Primer Script";
+            console.log(title);
+        </script>
     </body>
-
 </html>
