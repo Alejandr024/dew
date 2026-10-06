@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do</title>
+    <script src="todo.js" defer></script>
+    <style>
+        .selected {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de tareas</h1>
+    <p>
+        <button onclick="sortTasks()">Ordenar Alfabéticamente</button>
+        <button onclick="setSelected()">Seleccionar todos</button>
+        <button onclick="setSelected(false)">Deseleccionar todos</button>
+        <button onclick="cleanSelected()">Borrar las seleccionadas</button>
+    </p>   
+    <p>
+        Nueva tarea: 
+        <input type="text" name="" id="new-task">
+        <button onclick="buttonInsertTask()">Crear</button>
+    </p>
+    <ul id="todo-list">
+        <li ondblclick="deleteTask(this)" onclick="this.classList.toggle('selected')">Hacer los cuestionarios</li>
+    </ul>
+</body>
+</html>
