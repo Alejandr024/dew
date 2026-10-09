@@ -1,23 +1,31 @@
-const listaOrigen = document.getElementById('OElements');
-const listaDestino = document.getElementById('CElements');
+const listaOrigen = document.getElementById('ListOrigin');
+const listaDestino = document.getElementById('ListDestiny');
 
-// 1. Agregar evento de selección a cada elemento de la lista origen
-function agregarEventosSeleccion() {
-    const elementos = listaOrigen.querySelectorAll('li');
-    elementos.forEach(li => {
-        li.addEventListener('click', () => {
-            li.classList.toggle('selected');
-        });
-    });
-}
 
-function moveSelected() {
-    const seleccionados = listaOrigen.querySelectorAll('li.selected');
+function moveSelected(origin, destiny) {
+    const seleccionados = [...origin.querySelectorAll('li.selected')];
     
     seleccionados.forEach(li => {
-        listaDestino.appendChild(li);
+        destiny.appendChild(li);
         li.classList.remove('selected');
     });
 }
 
-agregarEventosSeleccion();
+function changeElementLeft() {
+    moveSelected(listaDestino, listaOrigen);
+}
+function changeElementRight() {
+    moveSelected(listaOrigen, listaDestino);
+}
+// 1. Agregar evento de selección a cada elemento de la lista origen
+function agregarEventosSeleccion() {
+    const elementos = [...listaOrigen.querySelectorAll('li')];
+    elementos.forEach(li => {
+        li.onclick= () => li.classList.toggle('selected');
+    });
+}
+function init(){
+    agregarEventosSeleccion();
+}
+
+init();

@@ -6,12 +6,22 @@
     <title>Dos Listas</title>
     <script src="dos-listados.js" defer></script>
     <style>
-        ul{
+        #div-Elements{
+            display: flex;
+            gap: 10px;
+        }
+        #ListOrigin{
             background-color: yellow;
-            padding: 1px;
+            padding: 20px;
+        }
+        #ListDestiny{
+            background-color: aquamarine;
+            padding: 20px;
         }
         .selected{
-            background-color: blue;
+            font-weight: bold;
+            background-color: darkblue;
+            color: white;
         }
     </style>
 </head>
@@ -19,8 +29,8 @@
     <h1>Dos listados</h1>
     <p>Crear dos listados. El primero tiene una lista de elementos. Se pueden seleccionar al hacer click. Pulsando un botón pasan los seleccionado al otro listado.</p>
 
-    <div>
-        <ul id="OElements">
+    <div id="div-Elements">
+        <ul id="ListOrigin">
             <li>Elemento número 1</li>
             <li>Elemento número 2</li>
             <li>Elemento número 3</li>
@@ -32,12 +42,14 @@
             <li>Elemento número 9</li>
             <li>Elemento número 10</li>
         </ul>
-        <ul id="CElements">
+        <ul id="ListDestiny">
 
         </ul>
     </div>
     <p>
-        <button onclick="moveSelected()">Pasar elemento</button>
+        <button onclick="changeElementLeft()">&lt;-</button>
+        Pasar elemento
+        <button onclick="changeElementRight()">-&gt;</button>
     </p>
 </body>
 </html>

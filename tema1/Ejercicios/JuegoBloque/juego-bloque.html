@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego Bloques</title>
+    <style>
+        #container{
+            background-color: black;
+            padding: 5px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .block {
+            width: 15px;
+            height: 30px;
+            background-color:white;
+            cursor: pointer;
+            border: 1px solid white;
+        }
+
+        .blue {
+            background-color: blue;
+        }
+        .red {
+            background-color: red;
+        }
+        .green {
+            background-color: green;
+        }
+        
+        
+    </style>
+    <script src="juego-bloque.js" defer></script>
+
+</head>
+<body>
+    <h1>Juego de bloques</h1>
+    <p>
+        <input type="number" id="block-number" min="10" max="50">
+        <button onclick="createContainers()">Crear</button>
+    </p>
+    <div id="container">
+    </div>
+</body>
+</html>
