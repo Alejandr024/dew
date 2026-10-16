@@ -127,7 +127,8 @@ const PERSONAS = [
     }
 ];
 
-/*Ejercicio 1
+/*Ejercicio 1*/
+
 function buscarPersonaPorId(PERSONAS, id){
     PERSONAS.forEach(persona => {
         if(persona.id==id){
@@ -135,19 +136,113 @@ function buscarPersonaPorId(PERSONAS, id){
         }
     });
 }
-*/
 
 /*Ejercicio 2*/
 
 function filtrarPersonasPorEstudios(PERSONAS, estudios){
     let personasEstudiosFiltrados=[];
-
+    
     PERSONAS.forEach(persona => {
         if(persona.estudios === estudios){
             personasEstudiosFiltrados.push(persona);
         }
-        personasEstudiosFiltrados.forEach(persona =>{
-            console.log("Id: " + persona.id + ", Nombre: "+ persona.nombre+ ".")
-        })
     });
+    
+    return personasEstudiosFiltrados
+}
+
+
+/*Ejercicio 3*/
+
+
+function filtrarPersonasPorEdad(PERSONAS, min_edad, max_edad){
+    let personasEdadFiltrados=[];
+    
+    PERSONAS.forEach(persona => {
+        if(min_edad<= persona.edad && persona.edad <= max_edad){
+            personasEdadFiltrados.push(persona);
+        }
+    });
+    
+    return personasEdadFiltrados;
+}
+
+/* Ejercicio 4 */
+
+function filtrarPersonaPorInteres(PERSONAS, intereses){
+    let personasInteresesFiltrados=[];
+    
+    PERSONAS.forEach(persona => {
+        if(persona.intereses.includes(intereses)){
+            personasInteresesFiltrados.push(persona);
+        }
+    });
+    
+    return personasInteresesFiltrados;
+}
+
+
+/* Ejercicios 5 */
+
+function nombres(PERSONAS){
+    return PERSONAS.map(persona => persona.nombre);
+}
+
+
+/* Ejercicio 6 */
+
+function mediaEdad(PERSONAS) {
+    let number=0;
+    
+    PERSONAS.forEach(persona => {
+        number+=persona.edad;
+    });
+    
+    return number/PERSONAS.length;
+}
+
+
+/* Ejercicio 7 */
+
+function intereses(PERSONAS){
+    let interesesPersonas= new Set();
+    
+    PERSONAS.forEach(persona => {
+        persona.intereses.forEach( interes => interesesPersonas.add(interes))
+    });
+    
+    return interesesPersonas;
+}
+
+
+/* Ejercicio 8 */
+
+function insertarPersona(PERSONAS, id, nombre, edad, estudios, intereses){
+    let persona = 
+        {       
+            id: id,
+            nombre: nombre,
+            edad: edad,
+            estudios: estudios,
+            intereses: intereses,
+        };
+    
+    PERSONAS.push(persona);
+    
+    console.log("Persona agregada")
+    
+}
+
+
+/* Ejercicio 9 */
+
+function eliminarPersona(PERSONAS, id){
+    let indice = PERSONAS.findIndex(persona => persona.id === id);
+    
+    if (indice !== -1) {
+        PERSONAS.splice(indice, 1);
+        console.log("Persona eliminada");
+    } else {
+        console.log("No se ha encontrado la persona");
+}
 }
