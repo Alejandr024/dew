@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio1</title>
+</head>
+<body>
+    <h1>Añadir EventListener</h1>
+    <p>Crea una función que devuelva por consola un saludo.
+        Añade dicha función con addEventListener al pulsar un botón, una imagen 
+        y un texto dentro de un parrafo.</p>
+    
+        <button id="boton">Pulsa</button>
+        <img id="img" src="" alt="hola">
+        <p id="text">Texto</p>
+        <script>
+            const boton= document.getElementById('boton');
+            const img= document.querySelector('img');
+            const text= document.getElementById('text');
+            boton.addEventListener('click', callEvent);
+            img.addEventListener('click', callEvent);
+            text.addEventListener('click', callEvent);
+    
+            function callEvent(event) {
+                if(event.type ==='button'){
+                console.log('Hola Mundo');
+                }else if(event.type==='img'){
+                    img.src= '/tema2/ejercicios/IMG/greece-cylcades-islands-amorgos-man-waving-and-enjoying-the-sunset-next-to-the-sea.webp';
+                } else if(event.type==='text'){
+                    text.textContent='loren';
+
+                }
+            }
+        </script>
+</body>
+</html>
