@@ -1,0 +1,100 @@
+body { 
+    font-family: sans-serif; 
+    margin: 20px; 
+    background-color: #f9f9f9;
+}
+
+.container { 
+    display: flex; 
+    gap: 30px; 
+    max-width: 1000px;
+}
+
+.panel { 
+    background: white;
+    border: 1px solid #ddd; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.panel-izquierdo {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.panel-derecho {
+    flex-grow: 1;
+}
+
+.form-group { 
+    margin-bottom: 15px; 
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button#btn-insertar {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button#btn-insertar:hover {
+    background-color: #0056b3;
+}
+
+h3#h3-impuesto{
+    margin-top: 30px;
+}
+
+.impuestos-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+}
+
+th, td { 
+    border: 1px solid #ddd; 
+    padding: 10px; 
+    text-align: left; 
+}
+
+th {
+    background-color: #f1f1f1;
+}
+
+tfoot th { 
+    text-align: right; 
+}
+
+.btn-eliminar { 
+    color: red; 
+    cursor: pointer; 
+    font-weight: bold; 
+    border: none; 
+    background: none; 
+    font-size: 16px;
+}
