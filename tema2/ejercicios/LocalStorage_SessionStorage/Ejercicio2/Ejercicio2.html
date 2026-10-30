@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalizar texto</title>
+    <script src="Ejercicio2.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Personalizar texto</h1>
+
+        <form id="formulario">
+            <p>
+                <label for="color">Color:</label>
+                <input type="color" id="color" name="color" value="#000000">
+            </p>
+
+            <p>
+                <label for="tamano">Tamaño:</label>
+                <input type="range" id="tamano" name="tamano" min="8" max="30" value="10">
+            </p>
+
+            <button type="submit">Guardar</button>
+        </form>
+
+        <p id="texto">
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Temporibus placeat illo velit
+            neque cumque. Nostrum, neque minus error excepturi ut tenetur in, sint velit fuga dolor
+            consequuntur suscipit laborum mollitia.
+        </p>
+    </main>
+</body>
+</html>
