@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tareas</title>
+    <script src="Ejercicio3.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Ejercicio 3: Lista de tareas</h1>
+
+        <p>Escribe una tarea para añadirla a tu lista. Las tareas se guardarán en este navegador.</p>
+
+        <!-- Formulario para escribir y añadir una tarea. -->
+        <form id="formulario-tareas">
+            <label for="nueva-tarea">Nueva tarea:</label>
+            <input
+                type="text"
+                id="nueva-tarea"
+                name="tarea"
+                placeholder="Por ejemplo, estudiar JavaScript"
+                required
+            >
+            <button type="submit">Añadir tarea</button>
+        </form>
+
+        <!-- Aquí se mostrarán las tareas creadas. -->
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Mis tareas</h2>
+            <ul id="lista-tareas"></ul>
+        </section>
+    </main>
+</body>
+</html>

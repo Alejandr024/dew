@@ -9,10 +9,12 @@
 </head>
 <body>
     <h1>Sistema de Facturación</h1>
+    <hr id="hr-title">
     <div class="container">
         <!-- Sección de Entrada e Impuestos -->
-        <div class="panel panel-izquierdo">
-            <h3>Añadir Producto</h3>
+        <h2 class="subtitle">Añadir Producto</h2>
+        <hr>
+        <div class="panel producto">
             <div class="form-group">
                 <label for="concepto">Concepto:</label>
                 <input type="text" id="concepto" placeholder="Ej. Ron Arehucas 18">
@@ -26,8 +28,10 @@
                 <input type="number" id="precio" step="0.01" min="0" placeholder="0.00">
             </div>
             <button id="btn-insertar">Insertar</button>
-
-            <h3 id="h3-impuesto">Seleccionar Impuestos</h3>
+        </div>
+        <h2 class="subtitle">Seleccionar Impuestos</h2>
+        <hr>
+        <div class="panel impuesto"> 
             <div class="impuestos-group">
                 <label><input type="radio" name="tasa" value="0.05"> 5%</label>
                 <label><input type="radio" name="tasa" value="0.10"> 10%</label>
@@ -35,10 +39,10 @@
                 <label><input type="radio" name="tasa" value="0.20" checked> 20%</label>
             </div>
         </div>
-
         <!-- Sección de Tabla de Factura -->
-        <div class="panel panel-derecho">
-            <h3>Factura</h3>
+        <h2 class="subtitle">Factura</h2>
+        <hr>
+        <div class="panel factura">
             <table id="tabla-factura">
                 <thead>
                     <tr>
@@ -68,8 +72,8 @@
                         <td id="val-impuestos">0,00 €</td>
                         <td></td>
                     </tr>
-                    <tr>
-                        <th colspan="3">TOTAL:</th>
+                    <tr id="total">
+                        <th colspan="3" >TOTAL:</th>
                         <td id="val-total" style="font-weight: bold;">0,00 €</td>
                         <td></td>
                     </tr>
