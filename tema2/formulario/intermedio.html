@@ -4,20 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form</title>
+    <style>
+        input:checked{
+            accent-color: red;
+        }
+        
+        input:user-invalid {
+            border: 2px solid red;
+        }
+
+        input:user-valid {
+            border: 2px solid green;
+        }
+    </style>
 </head>
 <body>
     <h1>Formulario con checkbox, radio y select</h1>
     <form action="" id="form-intermedio">
         <h2>Indica si eres socio</h2>
         <p>
-            <input type="checkbox" name="member" id="member">
+            <input type="checkbox" name="member" id="member" value="si">
             <label for="member">Socio</label>
         </p>
+        <p>
+            Elige tu módulo preferido
+            <input type="radio" name="module" id="module-dew" value="DEW" required checked>
+            <label for="module-dew">DEW</label>
+            |
+            <input type="radio" name="module" id="module-dsw" value="DSW">
+            <label for="module-dsw">DSW</label>
+            |
+            <input type="radio" name="module" id="module-dpl" value="DPL">
+            <label for="module-dpl">DPL</label>
+            |
+            <input type="radio" name="module" id="module-python" value="Python">
+            <label for="module-python">Python</label>
+            |
+        </p>
+        <p>
+            ¿Qué es lo que más te gusta del módulo?
+            <ul>
+                <li>
+                    <input type="checkbox" name="like[]" id="like-teacher" value="Teacher">
+                    <label for="like-teacher">Profesor</label>
+                </li>
+                <li>
+                    <input type="checkbox" name="like[]" id="like-content" value="Content">
+                    <label for="like-content">Contenido</label>
+                </li>
+                <li>
+                    <input type="checkbox" name="like[]" id="like-copy" value="Copy">
+                    <label for="like-copy">Me deja copiarme</label>
+                </li>
+            </ul>
+        </p>
+        <p>
+            <label for="curso">En qué curso estas:</label>
+            <select name="curso" id="curso" multiple>
+                <option value="DEW">Desarrollo de entrono de Cliente</option>
+                <option value="DEW" selected>Desarrollo de entrono de Servidos</option>
+                <option value="DOR">Diseño Web</option>
+            </select>
+        </p>
+        <p>
+            Documento:
+            <input type="file" name="document" id="" multiple>
+        </p>
+        <p>
+            <button type="submit">Enviar</button>
+        </p>
+        <p contenteditable="">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi sequi architecto nobis sit autem ipsum ducimus impedit reprehenderit voluptatibus aspernatur voluptatem maiores incidunt totam, debitis officia rerum. Quidem, error reprehenderit?</p>
     </form>
     <script>
         const form= document.getElementById('form-intermedio');
         
-        const formData= new FormData(form);
+        form.addEventListener('submit', (e) =>{
+            e.preventDefault();
+            const formData= new FormData(form);
+            const likes= formData.getAll('like[]');
+            console.log(likes);
+            const documents= formData.get('document');
+            if(!formData.get('member')){
+                alert('tiene que se socio para continuar');
+                return;
+            } 
+            
+            if(likes.length==0){
+                alert("Debes elegir algo que te guste del módulo.");
+                return;
+            }
+
+            form.submit();
+            
+        });
 
     </script>
 </body>
