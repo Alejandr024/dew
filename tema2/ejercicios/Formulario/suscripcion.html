@@ -10,20 +10,22 @@
             color: red;
         }
     </style>
+    <script src="temas.js" defer></script>
+    <script src="suscripcion.js" defer></script>
 </head>
 <body>
     <h1>Formulario de Suscripción</h1>
-    <form method="post" action="suscribe.php" id="suscripcionForm">
+    <form method="post" action="" id="suscripcionForm">
         <fieldset>
             <legend>Datos personales</legend>
             <p>
                 <label for="nombre">Nombre: </label>
-                <input type="text" name="nombre" id="nombre" >
+                <input type="text" name="nombre" id="nombre" required minlength="3">
                 <span class="error"></span>
             </p>
             <p>
                 <label for="dni">DNI: </label>
-                <input type="text" name="dni" id="dni" >
+                <input type="text" name="dni" id="dni" required>
                 <span class="error"></span>
             </p>
         </fieldset>
@@ -37,16 +39,13 @@
             <input type="radio" name="tipo" id="premium" value="premium" >
             <label for="premium">Premium</label>
             <input type="radio" name="tipo" id="elite" value="elite" >
-            <label for="elite">Élite</label>            
+            <label for="elite">Élite</label>
+            <p>Precio: <span id="precio"></span></p>            
         </fieldset>
         <fieldset>
             <legend>Temas</legend>
-            <span class="error"></span>
-            <!-- <input type="checkbox" name="tema[]" id="Cocina" value="Cocina" >
-            <label for="Cocina">Cocina</label>
-            <input type="checkbox" name="tema[]" id="Futbol" value="Futbol" >
-            <label for="Futbol">Futbol</label>     -->
-            <div id="temasContainer"></div>        
+            <span class="error errorTemas"></span>
+            <div id="temasContainer"></div>      
         </fieldset>
         <p>
             <input type="reset" value="Borrar">
