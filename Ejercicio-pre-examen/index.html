@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de tareas</title>
+</head>
+<body>
+    <main>
+        <h1>Gestor de tareas</h1>
+
+        <form id="formulario-tarea">
+            <div>
+                <label for="tarea-id">ID de la tarea</label>
+                <input id="tarea-id" name="tarea_id" type="number" step="1" required>
+            </div>
+
+            <div>
+                <label for="tarea-titulo">Título</label>
+                <input id="tarea-titulo" name="titulo" type="text" required>
+            </div>
+
+            <div>
+                <label for="tipo-tarea">Tipo de tarea</label>
+                <select id="tipo-tarea" name="tipo">
+                    <option value="tarea">Tarea</option>
+                    <option value="urgente">Tarea urgente</option>
+                    <option value="recordatorio">Recordatorio</option>
+                </select>
+            </div>
+
+            <div id="campos-prioridad" hidden>
+                <label for="tarea-prioridad">Prioridad</label>
+                <select id="tarea-prioridad" name="prioridad">
+                    <option value="ALTA">ALTA</option>
+                    <option value="MEDIA">MEDIA</option>
+                    <option value="BAJA">BAJA</option>
+                </select>
+            </div>
+
+            <div id="campos-descripcion" hidden>
+                <label for="tarea-descripcion">Descripción</label>
+                <textarea id="tarea-descripcion" name="descripcion"></textarea>
+            </div>
+
+            <button type="submit">Añadir tarea</button>
+        </form>
+
+        <p id="mensaje" role="status" aria-live="polite"></p>
+
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista">Tareas</h2>
+            <button id="refrescar" type="button">Refrescar lista</button>
+            <ul id="lista-tareas" aria-label="Lista de tareas"></ul>
+        </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
