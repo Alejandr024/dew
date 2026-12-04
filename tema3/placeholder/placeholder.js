@@ -6,7 +6,7 @@ const inputPost= document.getElementById('post-id');
 const btnBuscarPost= document.getElementById('buscar-post');
 const h3Title = document.getElementById('title');
 const postBody= document.getElementById('body');
-const olListUsers= document.getElementById('user-list');
+const listUsers= document.getElementById('user-list');
 
 const listPosts= document.getElementById('post-list');
 
@@ -35,7 +35,7 @@ async function obtenerUsuario(id) {
         console.error("Fallo al obtener el usuario:", error.message);
     }
 }
-
+ 
 async function obtenerPost(id) {
     try {
         const url = API_URL + `posts/` + id;
@@ -135,9 +135,10 @@ async function getUsers() {
         let li= document.createElement('li');
         li.textContent= user.name;
         li.dataset.id= user.id;
-        olListUsers.appendChild(li);
+        listUsers.appendChild(li);
     });
 }
+
 function renderPost(post){
     const article= document.createElement('article');
     const h2= document.createElement('h2');
@@ -155,9 +156,12 @@ function showPosts(posts){
     });
 }
 
-olListUsers.addEventListener('click', (e) =>{
-    if(e.target.className== 'LI'){
-        console.log(e.target);
+listUsers.addEventListener('click', async(e) =>{
+    if(e.target.tagName== 'LI'){
+        listPosts.innerHTML="Cargando artículos..."
+        const posts= await getUserPosts(e.target.dataset.id);
+        showPosts(posts);
     }
 })
+
 getUsers();
