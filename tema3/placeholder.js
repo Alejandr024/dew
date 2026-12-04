@@ -8,6 +8,8 @@ const h3Title = document.getElementById('title');
 const postBody= document.getElementById('body');
 const olListUsers= document.getElementById('user-list');
 
+const listPosts= document.getElementById('post-list');
+
 async function obtenerUsuario(id) {
     try {
         const url = API_URL + `users/` + id;
@@ -86,6 +88,30 @@ async function obtenerUsuarios() {
     }
 }
 
+
+async function getUserPosts(idUser) {
+    try{
+        const url = API_URL + `users/` + idUser + `/posts`;
+        const respuesta = await fetch(url);
+
+        if(!respuesta.ok){
+            if (respuesta.status === 404) {
+                throw new Error(`404: El usuario con ID ${id} no existe`);
+            }
+            if (respuesta.status === 500) {
+                throw new Error("500: Error interno en el servidor remoto");
+            }
+            throw new Error(`Error HTTP inesperado: ${respuesta.status}`);
+        }
+        const post = await respuesta.json();
+        return post;
+
+    }catch (error) {
+        // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+        console.error("Fallo al obtener el usuario:", error.message);
+    }
+}
+
 btnbuscarUser.addEventListener('click', async () =>{
     const idUser= inputUserId.value;
     spanUserNomber.textContent= "Cargando usuario...";
@@ -112,5 +138,26 @@ async function getUsers() {
         olListUsers.appendChild(li);
     });
 }
+function renderPost(post){
+    const article= document.createElement('article');
+    const h2= document.createElement('h2');
+    const p= document.createElement('p');
+    h2.textContent= post.title;
+    p.textContent= post.body;
+    article.append(h2,p);
+    return article;
+}
 
+function showPosts(posts){
+    listPosts.innerHTML="";
+    posts.forEach(post =>{
+        listPosts.appendChild(renderPost(post));
+    });
+}
+
+olListUsers.addEventListener('click', (e) =>{
+    if(e.target.className== 'LI'){
+        console.log(e.target);
+    }
+})
 getUsers();
