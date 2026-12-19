@@ -1,19 +1,23 @@
+// Dirección base de la API del backend.
 const API_URL= "http://localhost:8000/";
 
+// Referencias a los elementos del HTML que usa este archivo.
 const ulTaskList= document.getElementById('tasks-list');
 const formCreateTask=document.getElementById('form-create-task');
 const inputTitle= document.getElementById('title');
 const selecPriority= document.getElementById('priority');
 const chkNode= document.getElementById('start-node');
 const selecProject= document.getElementById('project');
+// Guarda los proyectos recibidos de la API.
 let PROJECTS;
 
+// Solicita a la API la lista de tareas.
 async function getTasks(){
     const url= API_URL + "tasks";
     try {
         const respuesta = await fetch(url);
 
-        // 1. Verificamos explícitamente si el estado HTTP fue exitoso (200-299)
+        // Comprueba si la respuesta HTTP indica éxito.
         if (!respuesta.ok) {
             if (respuesta.status === 404) {
                 throw new Error(`404: No se encuentra el recurso tasks`);
@@ -26,7 +30,7 @@ async function getTasks(){
 
         return await respuesta.json();
     } catch (error) {
-        // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+        // Informa del fallo de red o de una respuesta HTTP errónea.
         console.error("Fallo al obtener las tareas:", error.message);
         return{
             name: "Error al obtener las tareas: " + error.message
@@ -34,12 +38,13 @@ async function getTasks(){
     }
 }
 
+// Solicita a la API la lista de proyectos.
 async function getProjects(){
     const url= API_URL + "projects";
     try {
         const respuesta = await fetch(url);
 
-        // 1. Verificamos explícitamente si el estado HTTP fue exitoso (200-299)
+        // Comprueba si la respuesta HTTP indica éxito.
         if (!respuesta.ok) {
             if (respuesta.status === 404) {
                 throw new Error(`404: No se encuentra el recurso projects`);
@@ -52,7 +57,7 @@ async function getProjects(){
 
         return await respuesta.json();
     } catch (error) {
-        // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+        // Informa del fallo de red o de una respuesta HTTP errónea.
         console.error("Fallo al obtener los proyectos:", error.message);
         return{
             name: "Error al obtener los proyectos: " + error.message
@@ -60,13 +65,14 @@ async function getProjects(){
     }
 }
 
+// Envía una tarea nueva a la API y devuelve la respuesta.
 async function createTasks(task) {
     const url= API_URL + "tasks";
     const options={
         method:"POST",
         headers:{
-            "Content-Type": "application/json", // Avisa al servidor de que el body es JSON
-            "Accept": "application/json",       // Pide que la respuesta vuelva en JSON
+            "Content-Type": "application/json", // Indica que el cuerpo enviado está en formato JSON.
+            "Accept": "application/json",       // Solicita una respuesta en formato JSON.
         },
         body: JSON.stringify(task)
     }
@@ -78,7 +84,7 @@ async function createTasks(task) {
         const newTasks= await respuesta.json();
         return newTasks;
     }catch (error) {
-        // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+        // Informa del fallo de red o de una respuesta HTTP errónea.
         console.error("Fallo al crear la tarea:", error.message);
         return{
             name: "Error al crear la tarea: " + error.message
@@ -86,6 +92,7 @@ async function createTasks(task) {
     }
 }
 
+// Crea una tarea de ejemplo para probar el envío a la API.
 async function createExampleTask() {
     const exampleTask= 
     {
@@ -106,11 +113,13 @@ async function createExampleTask() {
         ]
     }
 
+    // Actualiza la lista para mostrar la tarea recién creada.
     const serverTasks= await createTasks(exampleTask);
     console.log(serverTasks);
     showAllTasks();
 }
 
+// Construye y añade a la página un elemento por cada tarea.
 function showTasks(tasks) {
     tasks. forEach(t => {
         const li = document.createElement('li');
@@ -125,6 +134,7 @@ function showTasks(tasks) {
     });
 }
 
+// Muestra un estado de carga y vuelve a dibujar todas las tareas.
 async function showAllTasks(){
     ulTaskList.textContent= "cargando...";
     const tasks= await getTasks();
@@ -133,8 +143,10 @@ async function showAllTasks(){
     showTasks(tasks);
 }
 
+// Al enviar el formulario, crea una tarea con los valores introducidos.
 formCreateTask.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Recoge los datos del formulario y completa los campos restantes.
     const newTask=  
     {
         "title": inputTitle.value,
@@ -153,6 +165,7 @@ formCreateTask.addEventListener('submit', async (e) => {
     showAllTasks();
 })
 
+// Carga los proyectos en el selector del formulario.
 async function getAllProjects(){
     PROJECTS= await getProjects();
     PROJECTS.forEach(p =>{
@@ -163,6 +176,7 @@ async function getAllProjects(){
     });
 }
 
+// Elimina una tarea por su identificador; devuelve si la operación tuvo éxito.
 async function deleteTask(id){
     const url= API_URL + "tasks/" + id;
     const options={
@@ -175,12 +189,13 @@ async function deleteTask(id){
         }
         return true;
     }catch (error) {
-        // Captura tanto caídas de red como los errores lanzados en el if (!respuesta.ok)
+        // Informa del fallo de red o de una respuesta HTTP errónea.
         console.error("Fallo al borrar la tarea:", error.message);
         return false;
     }
 }
 
+// Detecta clics en la lista y procesa los que se hacen en un botón de borrar.
 ulTaskList.addEventListener('click', async (e) =>{
     const element= e.target;
     if(element.classList.contains('btnDelete')){
@@ -195,5 +210,6 @@ ulTaskList.addEventListener('click', async (e) =>{
         }
     }
 })
+// Carga los datos iniciales al abrir la página.
 getAllProjects();
 showAllTasks();
